@@ -1,3 +1,5 @@
+**THIS GUIDE IS OUT-OF-DATE**
+
 This guide expects that you are using [Slic3r](https://slic3r.org/), but it should also work with other slicers.
 
 ## Installation
