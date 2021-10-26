@@ -2,15 +2,25 @@ This guide expects that you are using [Slic3r](https://slic3r.org/), but it shou
 
 ## Installation
 
+Install the required dependencies of `click` and `yaml` using your package manager, e.g.
+
 ```
-$ mkdir -p ~/.Slic3r/utils/gcode_metadata/analysis
-$ cd ~/.Slic3r/utils/gcode_metadata/analysis
-$ wget https://github.com/malnvenshorn/OctoPrint-MetadataPreprocessor/archive/master.zip
-$ unzip -j master.zip "OctoPrint-MetadataPreprocessor-master/analysis/*" -d .
-$ virtualenv -p /usr/bin/python2 venv
-$ source venv/bin/activate
-$ python setup.py install
+$ sudo pacman -Syu python-click python-yaml
 ```
+
+Now create the directory and download the scripts:
+
+```
+$ mkdir -p ~/.Slic3r/scripts/gcode_metadata
+$ cd ~/.Slic3r/scripts/gcode_metadata
+$ wget https://raw.githubusercontent.com/malnvenshorn/OctoPrint-MetadataPreprocessor/master/scripts/analysis.py
+$ wget https://raw.githubusercontent.com/malnvenshorn/OctoPrint-MetadataPreprocessor/master/scripts/generate_metadata_example.sh
+$ chmod +x generate_metadata_example.sh
+```
+
+Rename the `generate_metadata_example.sh` script to whatever you like and modify it to your needs, e.g. modifying the script path or removing the `--g90-extruder` argument if your printer firmware doesn't apply the `G90` and `G91` command to the extruder.
+
+When running the script for the first time it will automatically download the [gcodeInterpreter](https://github.com/OctoPrint/OctoPrint/raw/master/src/octoprint/util/gcodeInterpreter.py) from the OctoPrint source which is required to analyse the gcode. You can also manually download the file and and place it in the same directory as the other scripts, e.g. `~/.Slic3r/scripts/gcode_metadata`.
 
 ## Usage
 
@@ -29,13 +39,6 @@ Options:
 
 ## Slic3r
 
-You can easily integrate the analysis script in your workflow with slic3r. Simply add the absolute path of the script under the [post-processing scripts](http://manual.slic3r.org/advanced/post-processing) option.
+You can easily integrate the analysis script in your workflow with Slic3r. Simply add the absolute path of the script under the [post-processing scripts](http://manual.slic3r.org/advanced/post-processing) option.
 
 ![Slic3r](images/slic3r.png)
-
-If you want to supply arguments, e.g. `--g90-extruder`, you need to write a wrapper script. I placed mine under `~/.Slic3r/utils/gcode_metadata/generate_octoprint_metadata.sh`, see screenshot above.
-
-```
-#!/bin/bash
-~/.Slic3r/utils/gcode_metadata/analysis/venv/bin/analysis --g90-extruder "$@"
-```
