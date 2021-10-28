@@ -1,33 +1,31 @@
-**THIS GUIDE IS OUT-OF-DATE**
-
 This guide expects that you are using [Slic3r](https://slic3r.org/), but it should also work with other slicers.
 
 ## Installation
 
-Download latest Python 2.7 version from [here](https://python.org/downloads/windows/). During the installation make sure to select "Add python.exe to Path".
+Download latest Python 3 version from [here](https://python.org/downloads/windows/). During the installation make sure to select "Add Python to Path".
 
 ![Python setup](images/python_win.png)
 
-Now open a command prompt (Win + R), type in `cmd` and press enter.
+Now open a command prompt (Win + R), type in `powershell` and press enter.
+
+First install the required dependencies of `click` and `yaml` using `pip`.
 
 ```
-> mkdir %APPDATA%\Slic3r\scripts\gcode_metadata
-> cd %APPDATA%\Slic3r\scripts\gcode_metadata
+> pip install click pyyaml
 ```
 
-In the the next step [download](https://github.com/malnvenshorn/OctoPrint-MetadataPreprocessor/archive/master.zip) and extract the script. Then move the `analysis` folder to the above created directory `C:\Users\MyUser\AppData\Roaming\Slic3r\scripts\gcode_metadata`.
-
-Go back to the command prompt.
+Now create the directory and download the scripts:
 
 ```
-> cd analysis
-> pip install virtualenv
-> virtualenv venv
-> venv\Scripts\activate.bat
-> python setup.py install
+> mkdir $env:APPDATA\Slic3r\scripts\gcode_metadata
+> cd $env:APPDATA\Slic3r\scripts\gcode_metadata
+> Invoke-WebRequest -Uri https://raw.githubusercontent.com/malnvenshorn/OctoPrint-MetadataPreprocessor/master/scripts/analysis.py -OutFile analysis.py
+> Invoke-Webrequest -Uri https://raw.githubusercontent.com/malnvenshorn/OctoPrint-MetadataPreprocessor/master/scripts/generate_metadata_example.bat -OutFile generate_metadata_example.bat
 ```
 
-If you get the error "certificate verify failed" run `pip install certifi` and try again.
+Rename the `generate_metadata_example.bat` script to whatever you like and modify it to your needs, e.g. modifying the script path or removing the `--g90-extruder` argument if your printer firmware doesn't apply the `G90` and `G91` command to the extruder.
+
+When running the script for the first time it will automatically download the [gcodeInterpreter](https://github.com/OctoPrint/OctoPrint/raw/master/src/octoprint/util/gcodeInterpreter.py) from the OctoPrint source which is required to analyse the gcode. You can also manually download the file and and place it in the same directory as the other scripts, e.g. `%APPDATA%\Slic3r\scripts\gcode_metadata`.
 
 ## Usage
 
@@ -46,14 +44,6 @@ Options:
 
 ## Slic3r
 
-You can easily integrate the analysis script in your workflow with slic3r. Simply add the absolute path of the script under the [post-processing scripts](http://manual.slic3r.org/advanced/post-processing) option.
+You can easily integrate the analysis script in your workflow with Slic3r. Simply add the absolute path of the script under the [post-processing scripts](http://manual.slic3r.org/advanced/post-processing) option.
 
 ![Slic3r](images/slic3r_win.png)
-
-If you want to supply arguments, e.g. `--g90-extruder`, you need to write a wrapper script. I placed mine under `%APPDATA%\Slic3r\scripts\gcode_metadata\generate_octoprint_metadata.bat`, see screenshot above.
-
-```
-@echo off
-rem Wrapper script for additional arguments
-%APPDATA%\Slic3r\scripts\gcode_metadata\analysis\venv\Scripts\analysis.exe --g90-extruder "%*"
-```
