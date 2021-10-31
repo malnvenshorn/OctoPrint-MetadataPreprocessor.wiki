@@ -20,7 +20,7 @@ $ chmod +x generate_metadata_example.sh
 
 Rename the `generate_metadata_example.sh` script to whatever you like and modify it to your needs, e.g. modifying the script path or command [arguments](https://github.com/malnvenshorn/OctoPrint-MetadataPreprocessor/wiki/Command-line-usage#arguments).
 
-When running the script for the first time it will automatically download the [gcodeInterpreter](https://github.com/OctoPrint/OctoPrint/raw/master/src/octoprint/util/gcodeInterpreter.py) from the OctoPrint source which is required to analyse the gcode. You can also manually download the file and and place it in the same directory as the other scripts, e.g. `~/.Slic3r/scripts/gcode_metadata`.
+When running the script for the first time it will automatically download the [gcodeInterpreter](https://github.com/OctoPrint/OctoPrint/raw/master/src/octoprint/util/gcodeInterpreter.py) from the OctoPrint source which is required to analyse the gcode. You can also manually download the file and and place it in the same directory as the other scripts, e.g. `~/.Slic3r/scripts/gcode_metadata`. The update behavior can be configured using the [update.yaml](https://github.com/malnvenshorn/OctoPrint-MetadataPreprocessor/wiki/Configure-self-update) file.
 
 ## Slic3r
 
