@@ -18,24 +18,9 @@ $ wget https://raw.githubusercontent.com/malnvenshorn/OctoPrint-MetadataPreproce
 $ chmod +x generate_metadata_example.sh
 ```
 
-Rename the `generate_metadata_example.sh` script to whatever you like and modify it to your needs, e.g. modifying the script path or removing the `--g90-extruder` argument if your printer firmware doesn't apply the `G90` and `G91` command to the extruder.
+Rename the `generate_metadata_example.sh` script to whatever you like and modify it to your needs, e.g. modifying the script path or command [arguments](https://github.com/malnvenshorn/OctoPrint-MetadataPreprocessor/wiki/Command-line-usage#arguments).
 
 When running the script for the first time it will automatically download the [gcodeInterpreter](https://github.com/OctoPrint/OctoPrint/raw/master/src/octoprint/util/gcodeInterpreter.py) from the OctoPrint source which is required to analyse the gcode. You can also manually download the file and and place it in the same directory as the other scripts, e.g. `~/.Slic3r/scripts/gcode_metadata`.
-
-## Usage
-
-```
-$ analysis --help
-Usage: analysis [OPTIONS] PATH
-
-Options:
-  --speed-x FLOAT
-  --speed-y FLOAT
-  --offset <FLOAT FLOAT>...
-  --max-t INTEGER
-  --g90-extruder
-  --help                     Show this message and exit.
-```
 
 ## Slic3r
 
